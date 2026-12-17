@@ -6,7 +6,7 @@
 <title>ElGonzaaTK</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&family=Chivo+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&family=Chivo+Mono:wght@400;600&family=Lilita+One&display=swap">
 <style>
 /* Layout: cielo de Galaxy a pantalla completa; contenido en una columna estrecha; proyectos como torre de tiempos de F1 */
 :root{
@@ -156,6 +156,48 @@ h2{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(
 .credits div{background:rgba(255,255,255,.02)}
 @media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}.planet{width:220px;height:220px;right:-110px;top:0;opacity:.4}}
 @media (prefers-reduced-motion:reduce){.ava::after,.live i{animation:none}}
+/* Estados nuevos */
+.wip{--c:#38bdf8} .dnf{--c:#7b819f}
+.row.dnf h3{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.35);color:var(--muted)}
+.row.dnf .pos{font-size:22px;color:var(--muted)}
+.row.dnf .pill{border-style:dashed}
+.does .wide{grid-column:1/-1;border-color:rgba(255,216,74,.35)}
+
+/* Apartado retro 64: cielo azul, colinas de pocos polígonos, suelo a cuadros */
+.n64{--sky1:#2b7cff;--sky2:#9fd3ff;--grass:#3cb043;--grass2:#2a8a35;--chk1:#e8d27a;--chk2:#c9a94a;--n64ink:#1b1b3a;
+  position:relative;margin-block:40px;padding:0;border-radius:18px;overflow:hidden;border:4px solid #111;box-shadow:0 10px 0 #111,0 20px 50px rgba(0,0,0,.5)}
+.n64-sky{position:absolute;inset:0;background:linear-gradient(var(--sky1),var(--sky2) 70%)}
+.cloud{position:absolute;background:#fff;height:26px;border-radius:4px;box-shadow:0 4px 0 #cfe6ff;clip-path:polygon(8% 100%,0 55%,14% 20%,34% 30%,48% 0,70% 18%,86% 10%,100% 60%,92% 100%)}
+.c1{width:150px;top:26px;left:8%}.c2{width:110px;top:60px;right:12%}
+@media (prefers-reduced-motion:no-preference){.c1{animation:drift 40s linear infinite}.c2{animation:drift 55s linear infinite reverse}}
+@keyframes drift{50%{transform:translateX(60px)}}
+.hill{position:absolute;bottom:70px;background:var(--grass);box-shadow:inset 0 -20px 0 var(--grass2)}
+.h1{left:-4%;width:42%;height:150px;clip-path:polygon(0 100%,10% 40%,30% 8%,55% 22%,75% 0,100% 100%)}
+.h2{left:30%;width:40%;height:110px;background:#47c24f;clip-path:polygon(0 100%,25% 30%,50% 10%,80% 35%,100% 100%)}
+.h3{right:-4%;width:40%;height:170px;background:#36a63e;clip-path:polygon(0 100%,20% 30%,45% 0,70% 20%,100% 45%,100% 100%)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:72px;background:conic-gradient(var(--chk1) 25%,var(--chk2) 0 50%,var(--chk1) 0 75%,var(--chk2) 0) 0 0/36px 36px;transform-origin:bottom;transform:perspective(200px) rotateX(38deg) scaleX(1.6);border-top:4px solid #111}
+.n64-in{position:relative;padding:36px 28px 110px}
+.n64-kick{display:inline-block;font-family:"Lilita One",var(--display);font-size:15px;letter-spacing:.06em;color:#fff;background:#e4262b;border:3px solid #111;padding:2px 12px;border-radius:8px;box-shadow:0 4px 0 #111;transform:rotate(-2deg)}
+.n64-title{font-family:"Lilita One",var(--display);font-style:normal;font-weight:400;font-size:clamp(40px,7vw,68px);line-height:1;margin:.35em 0 .5em;display:flex;gap:.25em;flex-wrap:wrap}
+.n64-title span{color:#ffd400;-webkit-text-stroke:3px #111;paint-order:stroke fill;text-shadow:0 5px 0 #c26a00,0 9px 0 #111}
+.n64-title span+span{color:#4fd1ff;text-shadow:0 5px 0 #1662c4,0 9px 0 #111}
+@media (prefers-reduced-motion:no-preference){.n64-title span{display:inline-block;animation:bob 2.4s ease-in-out infinite}.n64-title span+span{animation-delay:.3s}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.n64-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;align-items:start}
+.n64-card,.n64-steps li{background:#fffdf3;color:var(--n64ink);border:3px solid #111;border-radius:12px;box-shadow:0 6px 0 #111}
+.n64-card{padding:20px}
+.n64-card h3{font-family:"Lilita One",var(--display);font-weight:400;font-size:26px;margin:0 0 8px;color:#e4262b}
+.n64-card p{margin:0 0 16px;font-size:16px}
+.n64-btn{display:inline-block;font-family:"Lilita One",var(--display);font-size:18px;text-decoration:none;color:#111;background:#ffd400;border:3px solid #111;border-radius:10px;padding:8px 16px;box-shadow:0 5px 0 #111;transition:transform .1s,box-shadow .1s}
+.n64-btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #111}
+.n64-btn:active{transform:translateY(5px);box-shadow:0 0 0 #111}
+.n64-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:st}
+.n64-steps li{padding:12px 14px 14px;counter-increment:st;position:relative}
+.n64-steps b{display:flex;align-items:center;gap:8px;font-family:"Lilita One",var(--display);font-weight:400;font-size:19px}
+.n64-steps b::before{content:counter(st);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2b7cff;color:#fff;border:2px solid #111;font-size:14px}
+.n64-steps span{font-size:14.5px;line-height:1.45;display:block;margin-top:4px}
+@media (max-width:760px){.n64-grid{grid-template-columns:1fr}.n64-in{padding:28px 18px 100px}}
+@media (max-width:460px){.n64-steps{grid-template-columns:1fr}}
 footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono)}
 
 @media (max-width:760px){
@@ -184,6 +226,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--mute
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#speedrun">Speedrun</a></li>
       <li><a href="#redes">Redes</a></li>
     </ul>
   </div>
@@ -194,7 +237,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--mute
   <header class="hero" id="inicio">
     <div class="ava">
       <img src="data:image/webp;base64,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" alt="Avatar de ElGonzaaTK: chico dibujado con pelo castaño y camiseta azul sobre un prado verde" width="200" height="200">
-      <svg class="st" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l13.5 29.5 32 3.5-24 21.7 6.8 31.6L50 74.2 21.7 90.3l6.8-31.6L4.5 37l32-3.5z" fill="#ffd84a" stroke="#c98a00" stroke-width="4" stroke-linejoin="round"/><circle cx="40" cy="46" r="4.5" fill="#3a2400"/><circle cx="60" cy="46" r="4.5" fill="#3a2400"/></svg>
+      <svg class="st" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l13.5 29.5 32 3.5-24 21.7 6.8 31.6L50 74.2 21.7 90.3l6.8-31.6L4.5 37l32-3.5z" fill="#ffd84a" stroke="#c98a00" stroke-width="4" stroke-linejoin="round"/></svg>
     </div>
     <div>
       <div class="eyebrow">Parrilla de salida · Galaxia 01</div>
@@ -211,9 +254,9 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--mute
   </div>
 
   <div class="stats" aria-label="Resumen">
-    <div><strong>4</strong><span>Proyectos</span></div>
+    <div><strong>5</strong><span>Proyectos</span></div>
     <div><strong>1</strong><span>Terminado</span></div>
-    <div><strong>1</strong><span>Colaboración</span></div>
+    <div><strong>1</strong><span>En desarrollo</span></div>
     <div><strong>4</strong><span>Redes</span></div>
   </div>
   <div class="chk-rule" aria-hidden="true"></div>
@@ -226,12 +269,14 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--mute
         <p>En internet me conocen como <b>ElGonzaaTK</b>. Subo vídeos a YouTube, hago directos en Twitch y publico TikToks.</p>
         <p>Lo que más me gusta es <b>portear videojuegos</b>: coger juegos de consola y hacer que funcionen en el navegador o en PC. Mi primer proyecto fue <b>Super Mario Galaxy Web</b>, y por eso esta página tiene estrellas.</p>
         <p>La otra mitad del diseño es la <b>Fórmula 1</b>, que me encanta. Mis proyectos están abajo ordenados como una torre de tiempos.</p>
+        <p>Además, soy <b>verificador en Speedrun.com</b> de Super Mario 64 Co-Op. Tienes más abajo su propio apartado.</p>
       </div>
       <div class="does">
         <div><strong>Vídeos</strong><small>YouTube</small></div>
         <div><strong>Directos</strong><small>Twitch</small></div>
         <div><strong>TikToks</strong><small>Clips cortos</small></div>
         <div><strong>Ports</strong><small>Navegador y PC</small></div>
+        <div class="wide"><strong>Verificador</strong><small>Speedrun.com · SM64 Co-Op</small></div>
       </div>
     </div>
   </section>
@@ -253,14 +298,14 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--mute
         <div class="st8"><span class="pill"><i class="flag chk"></i>Terminado</span><small>Bandera a cuadros</small><span class="gap">LÍDER</span></div>
       </article>
 
-      <article class="row plan" role="listitem">
-        <div class="pos">P2<small>Colab</small></div>
+      <article class="row wip" role="listitem">
+        <div class="pos">P2<small>Nuevo</small></div>
         <div class="info">
-          <h3>Splatoon 3 en PC</h3>
-          <div class="tags"><span class="tag">Splatoon 3</span><span class="tag">PC</span><span class="tag col">Con alon tube</span></div>
-          <p>Port de Splatoon 3 a PC que vamos a hacer en colaboración con <a class="go" href="https://alontube.pages.dev/" target="_blank" rel="noopener">alon tube</a>.</p>
+          <h3>OpenStudio</h3>
+          <div class="tags"><span class="tag">Música</span><span class="tag">Código abierto</span><span class="tag">Navegador</span><span class="tag">Windows · Linux · macOS</span></div>
+          <p>Programa para crear música (una DAW) de código abierto, como alternativa a BandLab. Pocas funciones, pero bien hechas.</p>
         </div>
-        <div class="st8"><span class="pill"><i class="flag"></i>En planeación</span><small>Estrategia en boxes</small><span class="gap">EN BOXES</span></div>
+        <div class="st8"><span class="pill"><i class="flag"></i>En desarrollo</span><small>En pista</small><span class="gap">VUELTA RÁPIDA</span></div>
       </article>
 
       <article class="row idea" role="listitem">
@@ -282,16 +327,52 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--mute
         </div>
         <div class="st8"><span class="pill"><i class="flag"></i>En mente</span><small>Aún en el garaje</small></div>
       </article>
+
+      <article class="row dnf" role="listitem">
+        <div class="pos">DNF<small>Abandono</small></div>
+        <div class="info">
+          <h3>Splatoon 3 en PC</h3>
+          <div class="tags"><span class="tag">Splatoon 3</span><span class="tag">PC</span><span class="tag">Con alon tube</span></div>
+          <p>Port de Splatoon 3 a PC que íbamos a hacer en colaboración con <a class="go" href="https://alontube.pages.dev/" target="_blank" rel="noopener">alon tube</a>. Al final se ha cancelado.</p>
+        </div>
+        <div class="st8"><span class="pill"><i class="flag"></i>Cancelado</span><small>Fuera de carrera</small></div>
+      </article>
     </div>
     <div class="legend">
       <span class="done"><i class="flag chk"></i>Terminado: completo y funcionando</span>
-      <span class="plan"><i class="flag" style="background:var(--c)"></i>En planeación: decidiendo cómo hacerlo</span>
+      <span class="wip"><i class="flag" style="background:var(--c)"></i>En desarrollo: trabajando en ello ahora</span>
       <span class="idea"><i class="flag" style="background:var(--c)"></i>En mente: idea para más adelante</span>
+      <span class="dnf"><i class="flag" style="background:var(--c)"></i>Cancelado: no va a seguir</span>
+    </div>
+  </section>
+
+  <section id="speedrun" class="n64" aria-labelledby="n64-t">
+    <div class="n64-sky" aria-hidden="true">
+      <div class="cloud c1"></div><div class="cloud c2"></div>
+      <div class="hill h1"></div><div class="hill h2"></div><div class="hill h3"></div>
+      <div class="floor"></div>
+    </div>
+    <div class="n64-in">
+      <div class="n64-kick">S3 · Speedrun.com</div>
+      <h2 id="n64-t" class="n64-title"><span>Verificador</span> <span>de runs</span></h2>
+      <div class="n64-grid">
+        <div class="n64-card">
+          <h3>Super Mario 64 Co-Op</h3>
+          <p>Soy verificador de la categoría de Super Mario 64 Co-Op en Speedrun.com. Cuando alguien envía una run, la reviso antes de que entre en la clasificación.</p>
+          <a class="n64-btn" href="https://www.speedrun.com/sm64coop" target="_blank" rel="noopener">Ver la clasificación →</a>
+        </div>
+        <ol class="n64-steps">
+          <li><b>Vídeo</b><span>Veo la run entera, de principio a fin.</span></li>
+          <li><b>Tiempo</b><span>Compruebo que el tiempo enviado coincide con el del vídeo.</span></li>
+          <li><b>Reglas</b><span>Miro que se cumplan las reglas de la categoría.</span></li>
+          <li><b>Veredicto</b><span>La acepto o la rechazo. Lo hablo con el resto del equipo, que es de Inglaterra.</span></li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <section id="redes">
-    <div class="kick"><b>S3</b>Redes</div>
+    <div class="kick"><b>S4</b>Redes</div>
     <h2>Dónde encontrarme</h2>
     <div class="socials">
       <a class="soc tw" href="https://www.twitch.tv/elgonzaatk" target="_blank" rel="noopener">
@@ -314,7 +395,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--mute
   </section>
 
   <section id="creditos">
-    <div class="kick"><b>S4</b>Gracias</div>
+    <div class="kick"><b>S5</b>Gracias</div>
     <h2>Créditos</h2>
     <div class="credits">
       <div><strong>Hecho con Claude</strong><p>Mis proyectos los hago con la ayuda de <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>, la IA de Anthropic.</p></div>
@@ -322,7 +403,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);color:var(--mute
     </div>
   </section>
 
-  <footer><span>© ElGonzaaTK</span><span>Última actualización: 02/11/2026</span></footer>
+  <footer><span>© ElGonzaaTK</span><span>Última actualización: 17/12/2026</span></footer>
 </main>
 
 <script>
